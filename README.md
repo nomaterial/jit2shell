@@ -13,14 +13,12 @@ Le script genere des instructions assembleur x64 correspondant a la commande. Ch
 Pour calculer la valeur de l'argument `--jump`, il faut analyser la memoire JIT.
 
 Comme montre dans la capture d'ecran ci-dessous :
-1. Reperez l'adresse du `movabs` contenant votre premier bloc (ex: `0x55a9e00010e0`).
-2. Reperez l'adresse du `movabs` suivant (ex: `0x55a9e00010f4`).
+1. Reperez l'adresse du `movabs` contenant votre premier bloc (ex: `0xceb90903cec8348`).
+2. Reperez l'adresse du `movabs` suivant (ex: `0xceb909090c03148`).
 3. La distance de saut doit permettre d'atterrir exactement, depuis la fin de votre bloc (offset +8), au debut du bloc suivant (offset +2 dans le movabs suivant).
 
 Formule :
 `Jump = (Adresse Movabs Suivant) - (Adresse Movabs Actuel) - 8`
-
-Exemple : Si vous avez 0x14 octets entre le debut des deux `movabs`, le saut sera de `0x14 - 8 = 12` (0xC).
 
 <img width="428" height="341" alt="Capture d&#39;écran 2026-01-10 025941" src="https://github.com/user-attachments/assets/cff8bba5-1bc7-47f2-ab93-57874ecb57fc" />
 
@@ -48,14 +46,12 @@ To calculate the `--jump` argument, you must analyze the JIT memory.
 As shown in the screenshot below:
 <img width="428" height="341" alt="Capture d&#39;écran 2026-01-10 025941" src="https://github.com/user-attachments/assets/465fa9f2-b121-4e6a-bc2b-5ced5af6a2c5" />
 
-1. Locate the address of the `movabs` containing your first block (e.g., `0x55a9e00010e0`).
-2. Locate the address of the next `movabs` (e.g., `0x55a9e00010f4`).
+1. Locate the address of the `movabs` containing your first block (e.g., `0xceb90903cec8348`).
+2. Locate the address of the next `movabs` (e.g., `0xceb909090c03148`).
 3. The jump distance must land exactly from the end of your block (offset +8) to the start of the next block (offset +2 in the next movabs).
 
 Formula:
 `Jump = (Next Movabs Address) - (Current Movabs Address) - 8`
-
-Example: If there are 0x14 bytes between the start of the two `movabs` instructions, the jump will be `0x14 - 8 = 12` (0xC).
 
 ### Usage
 
